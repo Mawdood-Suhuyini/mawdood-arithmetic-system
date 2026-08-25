@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Competition Setup - Mawdood Arithmetic</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/configuration.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="configuration-container">
+
+
+        <!-- HEADER -->
+
+        <header class="configuration-header">
+
+            <h1>
+                Mawdood Arithmetic
+            </h1>
+
+            <p>
+                Set up your competition
+            </p>
+
+        </header>
+
+
+        <!-- CONFIGURATION FORM -->
+
+        <form
+            id="configuration-form"
+            class="configuration-form"
+        >
+
+
+            <!-- PLAYER NAME -->
+
+            <section class="config-section player-name-section">
+
+                <h2>
+                    👤 Player Name
+                </h2>
+
+                <label for="player-name">
+                    Enter your name
+                </label>
+
+                <input
+                    type="text"
+                    id="player-name"
+                    name="player_name"
+                    placeholder="e.g. Abdul"
+                    maxlength="30"
+                    autocomplete="off"
+                    required
+                >
+
+                <small>
+                    Enter your name before starting.
+                </small>
+
+            </section>
+
+
+            <!-- OPERATION SELECTION -->
+
+            <section class="config-section">
+
+                <h2>
+                    ➕ Operation
+                </h2>
+
+
+                <div class="option-group">
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="operation"
+                            value="addition"
+                            checked
+                        >
+
+                        <span>
+                            Addition
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="operation"
+                            value="subtraction"
+                        >
+
+                        <span>
+                            Subtraction
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="operation"
+                            value="multiplication"
+                        >
+
+                        <span>
+                            Multiplication
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="operation"
+                            value="division"
+                        >
+
+                        <span>
+                            Division
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="operation"
+                            value="mixed"
+                        >
+
+                        <span>
+                            Combined (Mixed)
+                        </span>
+
+                    </label>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- LEVEL SELECTION -->
+
+            <section class="config-section">
+
+                <h2>
+                    🎯 Difficulty Level
+                </h2>
+
+
+                <div class="option-group">
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="level"
+                            value="easy"
+                            checked
+                        >
+
+                        <span>
+
+                            <strong>
+                                Easy
+                            </strong>
+
+                            <small>
+                                Ones Only (1–9)
+                            </small>
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="level"
+                            value="normal"
+                        >
+
+                        <span>
+
+                            <strong>
+                                Normal
+                            </strong>
+
+                            <small>
+                                Ones + Tens (10–99)
+                            </small>
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="level"
+                            value="intermediate"
+                        >
+
+                        <span>
+
+                            <strong>
+                                Intermediate
+                            </strong>
+
+                            <small>
+                                Multiples of Ten
+                            </small>
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="level"
+                            value="advanced"
+                        >
+
+                        <span>
+
+                            <strong>
+                                Advanced
+                            </strong>
+
+                            <small>
+                                Hundreds (100–900)
+                            </small>
+
+                        </span>
+
+                    </label>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- TIMER -->
+
+            <section class="config-section">
+
+                <h2>
+                    ⏱️ Competition Duration
+                </h2>
+
+
+                <div class="option-group timer-options">
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="duration"
+                            value="60"
+                        >
+
+                        <span>
+                            1 Minute
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="duration"
+                            value="150"
+                            checked
+                        >
+
+                        <span>
+                            2 Minutes 30 Seconds
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="duration"
+                            value="180"
+                        >
+
+                        <span>
+                            3 Minutes
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="duration"
+                            value="210"
+                        >
+
+                        <span>
+                            3 Minutes 30 Seconds
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="duration"
+                            value="240"
+                        >
+
+                        <span>
+                            4 Minutes
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="duration"
+                            value="270"
+                        >
+
+                        <span>
+                            4 Minutes 30 Seconds
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="duration"
+                            value="300"
+                        >
+
+                        <span>
+                            5 Minutes
+                        </span>
+
+                    </label>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- BACKGROUND SOUND -->
+
+            <section class="config-section">
+
+                <h2>
+                    🔊 Background Sound
+                </h2>
+
+
+                <div class="option-group">
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="sound"
+                            value="sound1"
+                            checked
+                        >
+
+                        <span>
+                            🎵 Light Classroom Beat
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="sound"
+                            value="sound2"
+                        >
+
+                        <span>
+                            🎵 Competitive Rhythm
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="sound"
+                            value="sound3"
+                        >
+
+                        <span>
+                            🎵 Calm Focus Tone
+                        </span>
+
+                    </label>
+
+
+                    <label class="option-card">
+
+                        <input
+                            type="radio"
+                            name="sound"
+                            value="mute"
+                        >
+
+                        <span>
+                            🔇 Mute Sound
+                        </span>
+
+                    </label>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- START COMPETITION -->
+
+            <button
+                type="submit"
+                class="start-button"
+            >
+
+                🚀 Start Competition
+
+            </button>
+
+
+        </form>
+
+
+        <!-- BACK HOME -->
+
+        <a
+            href="{{ url_for('home.index') }}"
+            class="back-home"
+        >
+
+            ← Back to Home
+
+        </a>
+
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        const configurationForm =
+            document.getElementById(
+                "configuration-form"
+            );
+
+
+        configurationForm.addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                // PLAYER NAME
+
+                const playerName =
+                    document
+                        .getElementById("player-name")
+                        .value
+                        .trim();
+
+
+                if (!playerName) {
+
+                    alert(
+                        "Please enter your name before starting."
+                    );
+
+                    document
+                        .getElementById("player-name")
+                        .focus();
+
+                    return;
+
+                }
+
+
+                // OPERATION
+
+                const operation =
+                    document.querySelector(
+                        'input[name="operation"]:checked'
+                    ).value;
+
+
+                // LEVEL
+
+                const level =
+                    document.querySelector(
+                        'input[name="level"]:checked'
+                    ).value;
+
+
+                // DURATION
+
+                const duration =
+                    document.querySelector(
+                        'input[name="duration"]:checked'
+                    ).value;
+
+
+                // SOUND
+
+                const sound =
+                    document.querySelector(
+                        'input[name="sound"]:checked'
+                    ).value;
+
+
+                // GAME URL
+
+                const gameUrl =
+                    `/game?operation=${encodeURIComponent(operation)}` +
+                    `&level=${encodeURIComponent(level)}` +
+                    `&duration=${encodeURIComponent(duration)}` +
+                    `&sound=${encodeURIComponent(sound)}` +
+                    `&player_name=${encodeURIComponent(playerName)}`;
+
+
+                console.log(
+                    "Starting competition:",
+                    gameUrl
+                );
+
+
+                // START GAME
+
+                window.location.href =
+                    gameUrl;
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

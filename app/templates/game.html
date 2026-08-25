@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Arithmetic Competition</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/game.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="game-container">
+
+
+        <!-- GAME HEADER -->
+
+        <header class="game-header">
+
+            <div class="game-title">
+                Mawdood Arithmetic
+            </div>
+
+            <div class="timer">
+
+                <span id="timer">
+                    02:30
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- PLAYER NAME -->
+
+        <section class="player-section">
+
+            <span class="player-label">
+                Player
+            </span>
+
+            <strong
+                id="player-name"
+                class="player-name"
+            >
+                {{ player_name }}
+            </strong>
+
+        </section>
+
+
+        <!-- SCORE -->
+
+        <section class="score-section">
+
+            <span>
+                Score
+            </span>
+
+            <strong id="score">
+                0
+            </strong>
+
+        </section>
+
+
+        <!-- QUESTION -->
+
+        <section class="question-section">
+
+            <div class="question-number">
+
+                Question
+
+                <span id="question-number">
+                    1
+                </span>
+
+            </div>
+
+
+            <div
+                class="question"
+                id="question"
+            >
+                Loading...
+            </div>
+
+        </section>
+
+
+        <!-- ANSWER DISPLAY -->
+
+        <section class="answer-section">
+
+            <div
+                class="answer-display"
+                id="answer-display"
+            >
+                _
+            </div>
+
+        </section>
+
+
+        <!-- KEYPAD -->
+
+        <section class="keypad">
+
+            <!-- ROW 1 -->
+
+            <button
+                type="button"
+                class="key"
+            >
+                1
+            </button>
+
+
+            <button
+                type="button"
+                class="key"
+            >
+                2
+            </button>
+
+
+            <button
+                type="button"
+                class="key"
+            >
+                3
+            </button>
+
+
+            <!-- ROW 2 -->
+
+            <button
+                type="button"
+                class="key"
+            >
+                4
+            </button>
+
+
+            <button
+                type="button"
+                class="key"
+            >
+                5
+            </button>
+
+
+            <button
+                type="button"
+                class="key"
+            >
+                6
+            </button>
+
+
+            <!-- ROW 3 -->
+
+            <button
+                type="button"
+                class="key"
+            >
+                7
+            </button>
+
+
+            <button
+                type="button"
+                class="key"
+            >
+                8
+            </button>
+
+
+            <button
+                type="button"
+                class="key"
+            >
+                9
+            </button>
+
+
+            <!-- ROW 4 -->
+
+            <button
+                type="button"
+                class="key delete-key"
+            >
+                ←
+            </button>
+
+
+            <button
+                type="button"
+                class="key"
+            >
+                0
+            </button>
+
+
+            <button
+                type="button"
+                class="key submit-key"
+            >
+                ✓
+            </button>
+
+        </section>
+
+
+        <!-- FEEDBACK -->
+
+        <div
+            id="feedback"
+            class="feedback"
+        ></div>
+
+
+    </main>
+
+
+    <!-- CORRECT ANSWER SOUND -->
+
+    <audio
+        id="correct-sound"
+        src="{{ url_for('static', filename='audio/correct.mp3') }}"
+        preload="auto"
+    ></audio>
+
+
+    <!-- WRONG ANSWER SOUND -->
+
+    <audio
+        id="wrong-sound"
+        src="{{ url_for('static', filename='audio/wrong.mp3') }}"
+        preload="auto"
+    ></audio>
+
+
+    <!-- BACKGROUND SOUND -->
+
+    <audio
+        id="background-sound"
+        loop
+        preload="auto"
+    ></audio>
+
+
+    <!-- GAME SETTINGS FROM FLASK -->
+
+    <script>
+
+        const gameSettings = {
+
+            operation: "{{ operation }}",
+
+            level: "{{ level }}",
+
+            duration: Number("{{ duration }}"),
+
+            sound: "{{ sound }}",
+
+            playerName: "{{ player_name }}"
+
+        };
+
+
+        console.log(
+            "MAWDOOD ARITHMETIC GAME"
+        );
+
+        console.log(
+            "Game Settings:",
+            gameSettings
+        );
+
+        console.log(
+            "Player Name:",
+            gameSettings.playerName
+        );
+
+    </script>
+
+
+    <!-- GAME JAVASCRIPT -->
+
+    <script
+        src="{{ url_for('static', filename='js/game.js') }}"
+    ></script>
+
+
+</body>
+
+</html>

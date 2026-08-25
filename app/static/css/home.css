@@ -1,0 +1,33 @@
+.history-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 320px;
+
+    min-height: 50px;
+
+    margin: 12px auto 0;
+
+    border: 2px solid #2563eb;
+    border-radius: 12px;
+
+    background: #ffffff;
+    color: #2563eb;
+
+    text-decoration: none;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.history-button:hover {
+    background: #eff6ff;
+}
+
+.history-button:active {
+    transform: scale(0.98);
+}

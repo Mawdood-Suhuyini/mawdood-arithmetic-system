@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Game Results</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/results.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <main class="results-container">
+
+
+        <!-- HEADER -->
+
+        <section class="results-header">
+
+            <div class="trophy">
+                🏆
+            </div>
+
+            <h1>
+                Competition Complete!
+            </h1>
+
+            <p class="player-result-name">
+    Well done, <strong>{{ player_name }}</strong>!
+</p>
+
+            <p>
+                Great job! Here are your results.
+            </p>
+
+        </section>
+
+
+        <!-- SCORE -->
+
+        <section class="score-card">
+
+            <span>
+                Your Score
+            </span>
+
+            <strong>
+                {{ score }}
+            </strong>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="statistics">
+
+
+            <div class="stat-card">
+
+                <span>
+                    Questions
+                </span>
+
+                <strong>
+                    {{ questions }}
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card correct">
+
+                <span>
+                    Correct
+                </span>
+
+                <strong>
+                    {{ correct }}
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card wrong">
+
+                <span>
+                    Wrong
+                </span>
+
+                <strong>
+                    {{ wrong }}
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    Accuracy
+                </span>
+
+                <strong>
+                    {{ accuracy }}%
+                </strong>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- GAME INFORMATION -->
+
+        <section class="game-information">
+
+            <p>
+                <strong>Operation:</strong>
+
+                {{ operation|capitalize }}
+
+            </p>
+
+
+            <p>
+                <strong>Level:</strong>
+
+                {{ level|capitalize }}
+
+            </p>
+
+        </section>
+
+
+        <!-- ACTIONS -->
+
+        <section class="result-actions">
+
+
+            <a
+                href="{{ url_for('game.configuration') }}"
+                class="primary-button"
+            >
+                🔄 Play Again
+            </a>
+
+
+            <a
+                href="{{ url_for('home.index') }}"
+                class="secondary-button"
+            >
+                🏠 Back to Home
+            </a>
+
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Score History - Mawdood Arithmetic</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/history.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="history-container">
+
+
+        <!-- HEADER -->
+
+        <header class="history-header">
+
+            <div>
+
+                <h1>
+                    🏆 Score History
+                </h1>
+
+                <p>
+                    Your previous arithmetic competitions
+                </p>
+
+            </div>
+
+
+            <a
+                href="{{ url_for('game.configuration') }}"
+                class="play-button"
+            >
+                🚀 Play
+            </a>
+
+        </header>
+
+
+        <!-- SUMMARY -->
+
+        <section class="summary-card">
+
+            <div class="summary-item">
+
+                <span>
+                    Total Games
+                </span>
+
+                <strong>
+                    {{ scores|length }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-item">
+
+                <span>
+                    Best Score
+                </span>
+
+                <strong>
+
+                    {% if scores %}
+
+                        {{ scores | map(attribute='score') | max }}
+
+                    {% else %}
+
+                        0
+
+                    {% endif %}
+
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY LIST -->
+
+        <section class="history-section">
+
+
+            {% if scores %}
+
+
+                <div class="history-list">
+
+
+                    {% for result in scores %}
+
+
+                        <article class="history-card">
+
+
+                            <!-- PLAYER -->
+
+                            <div class="history-top">
+
+                                <div class="player-info">
+
+                                    <div class="player-avatar">
+                                        {{ result.player_name[:1] | upper }}
+                                    </div>
+
+                                    <div>
+
+                                        <h2>
+                                            {{ result.player_name }}
+                                        </h2>
+
+                                        <p>
+                                            {{ result.operation | title }}
+                                            •
+                                            {{ result.level | title }}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="score-box">
+
+                                    <strong>
+                                        {{ result.score }}
+                                    </strong>
+
+                                    <span>
+                                        Score
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- STATS -->
+
+                            <div class="stats-grid">
+
+
+                                <div class="stat">
+
+                                    <span>
+                                        Questions
+                                    </span>
+
+                                    <strong>
+                                        {{ result.total_questions }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="stat">
+
+                                    <span>
+                                        Correct
+                                    </span>
+
+                                    <strong class="correct">
+                                        {{ result.correct_answers }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="stat">
+
+                                    <span>
+                                        Wrong
+                                    </span>
+
+                                    <strong class="wrong">
+                                        {{ result.wrong_answers }}
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="stat">
+
+                                    <span>
+                                        Accuracy
+                                    </span>
+
+                                    <strong>
+                                        {{ result.accuracy }}%
+                                    </strong>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <!-- FOOTER -->
+
+                            <div class="history-footer">
+
+                                <span>
+                                    ⏱️
+                                    {{ result.duration }} seconds
+                                </span>
+
+
+                                <span>
+
+                                    📅
+
+                                    {{ result.played_at }}
+
+                                </span>
+
+                            </div>
+
+
+                        </article>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+            {% else %}
+
+
+                <!-- EMPTY HISTORY -->
+
+                <div class="empty-history">
+
+                    <div class="empty-icon">
+                        🏆
+                    </div>
+
+                    <h2>
+                        No Games Yet
+                    </h2>
+
+                    <p>
+                        Complete your first arithmetic
+                        competition and your score will
+                        appear here.
+                    </p>
+
+
+                    <a
+                        href="{{ url_for('game.configuration') }}"
+                        class="empty-button"
+                    >
+                        Start Competition
+                    </a>
+
+                </div>
+
+
+            {% endif %}
+
+
+        </section>
+
+
+        <!-- BACK HOME -->
+
+        <a
+            href="{{ url_for('home.index') }}"
+            class="back-home"
+        >
+
+            ← Back to Home
+
+        </a>
+
+
+    </main>
+
+</body>
+
+</html>
